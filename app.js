@@ -1,3 +1,19 @@
+// top of app.js
+const express = require('express');
+const path = require('path');
+const { db, init } = require('./db');
+
+const app = express();
+// ✅ use the host's provided port (falls back to 3000 locally)
+const PORT = process.env.PORT || 3000;
+
+// ...everything else stays the same...
+
+// ✅ no HOST arg here
+app.listen(PORT, () => {
+  console.log(`FiberFresh Juice app listening on port ${PORT}`);
+});
+
 // app.js
 
 const express = require('express');
