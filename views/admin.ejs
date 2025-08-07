@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Management</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    table { width:100%; border-collapse: collapse; margin-top:1rem; }
+    th, td { border:1px solid #ccc; padding:0.5rem; }
+    th { background:#FF8C00; color:#fff; }
+    form { margin:0; }
+    button { background:#4CAF50; color:#fff; border:none; padding:0.25rem 0.5rem; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header><h1>Admin: All Orders</h1></header>
+  <div class="container">
+    <% if (orders.length === 0) { %>
+      <p>No orders have been placed yet.</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Name</th><th>Phone</th><th>Address</th>
+            <th>Option</th><th>Qty</th><th>Add-On</th><th>Time</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(o => { %>
+            <tr>
+              <td><%= o.orderNumber %></td>
+              <td><%= o.name %></td>
+              <td><%= o.phone %></td>
+              <td><%= o.address %></td>
+              <td><%= o.fiberOption.replace('-', ' ') %></td>
+              <td><%= o.quantity %></td>
+              <td><%= o.addOn ? 'Coaster' : 'None' %></td>
+              <td><%= new Date(o.timestamp).toLocaleString() %></td>
+              <td>
+                <!-- THIS form submits a POST to /admin/orders/:orderNumber/delete -->
+                <form action="/admin/orders/<%= o.orderNumber %>/delete" method="POST">
+                  <button type="submit">Complete & Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+  <footer><p>&copy; 2025 FiberFresh Juice</p></footer>
+</body>
+</html>

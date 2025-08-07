@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Checkout</h1>
+  </header>
+
+  <div class="container">
+    <div class="order-summary">
+      <h2>Order #<%= orderNumber %></h2>
+      <p>Juice Option: <strong><%= fiberOption.replace('-', ' ') %></strong></p>
+      <p>Quantity: <strong><%= quantity %></strong></p>
+      <p>Add-On: <strong><%= addOn ? 'Hand Made Coaster' : 'None' %></strong></p>
+    </div>
+
+    <form action="/confirm" method="POST">
+      <input type="hidden" name="orderNumber" value="<%= orderNumber %>">
+      <input type="hidden" name="fiberOption" value="<%= fiberOption %>">
+      <input type="hidden" name="quantity" value="<%= quantity %>">
+      <input type="hidden" name="addOn" value="<%= addOn %>">
+
+      <label>Name:</label>
+      <input type="text" name="name" required>
+
+      <label>Address:</label>
+      <textarea name="address" rows="3" required></textarea>
+
+      <label>Phone Number:</label>
+      <input type="text" name="phone" required>
+
+      <input type="submit" value="Confirm Order">
+      <a href="/order" class="button">Edit Order</a>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 FiberFresh Juice</p>
+  </footer>
+</body>
+</html>

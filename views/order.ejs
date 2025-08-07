@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Place Your Order</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Order Your Juice</h1>
+  </header>
+
+  <div class="container">
+    <form action="/order" method="POST">
+      <label>Choose Your Juice:</label>
+      <label>
+        <input type="radio" name="fiberOption" value="with-fiber" required>
+        With Fiber – Enjoy the full natural fiber goodness to support digestion & heart health.
+      </label>
+      <label>
+        <input type="radio" name="fiberOption" value="without-fiber" required>
+        Without Fiber – Smooth & refreshing for a clean, crisp taste.
+      </label>
+
+      <label>Quantity:</label>
+      <input type="number" name="quantity" min="1" value="1" required>
+
+      <label>Add-On:</label>
+      <label>
+        <input type="checkbox" name="addOn" value="coaster">
+        Hand Made Krosheh Cub Coaster<br>
+        <img src="/images/coaster.jpg" alt="Hand-made Coaster" style="max-width:150px;">
+      </label>
+
+      <div>
+        <button type="submit">Proceed to Checkout</button>
+        <button type="reset">Cancel Order</button>
+      </div>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 FiberFresh Juice</p>
+  </footer>
+</body>
+</html>
